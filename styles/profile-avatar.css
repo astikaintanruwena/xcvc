@@ -1,0 +1,137 @@
+/* ============================================================
+   AUREX — Profile Photo Module (add-on, non-destructive)
+   Hanya dipakai oleh components/profile/profile-avatar.js.
+   Tidak mengubah style komponen yang sudah ada.
+   ============================================================ */
+
+/* ---------------- edit badge on avatars ---------------- */
+.avatar.pav-host { position: relative; }
+.avatar.pav-photo-on {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+.pav-edit {
+  position: absolute; right: -3px; bottom: -3px; z-index: 5;
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, rgba(24,32,56,.96), rgba(11,16,30,.98));
+  border: 1.5px solid rgba(var(--accent-rgb), .75);
+  color: var(--accent); cursor: pointer; padding: 0;
+  box-shadow: 0 3px 10px rgba(0,0,0,.55), 0 0 10px rgba(var(--accent-rgb), .35);
+  transition: transform .22s cubic-bezier(.3,1.4,.4,1), box-shadow .25s, color .25s, border-color .25s;
+}
+.pav-edit:hover { transform: scale(1.18); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.6), 0 0 18px rgba(var(--accent-rgb), .65); }
+.pav-edit:active { transform: scale(.94); }
+.pav-edit svg { width: 10px; height: 10px; }
+.pav-edit.big { width: 28px; height: 28px; right: -1px; bottom: 1px; border-width: 2px; }
+.pav-edit.big svg { width: 14px; height: 14px; }
+.pav-edit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------------- overlay shell ---------------- */
+.pav-overlay { position: fixed; inset: 0; z-index: 1500; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.pav-scrim { position: absolute; inset: 0; background: rgba(4,7,14,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; transition: opacity .3s ease; }
+.pav-oc { position: relative; opacity: 0; transform: translateY(18px) scale(.95); transition: all .4s cubic-bezier(.2,.9,.3,1.15); }
+.pav-overlay.on .pav-scrim { opacity: 1; }
+.pav-overlay.on .pav-oc { opacity: 1; transform: none; }
+
+.pav-modal, .pav-proc {
+  width: min(440px, 94vw); position: relative; overflow: hidden;
+  border-radius: 22px; padding: 26px 26px 22px;
+  background: linear-gradient(165deg, rgba(22,29,52,.94), rgba(9,13,26,.96));
+  border: 1px solid rgba(var(--accent-rgb), .3);
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,.85), 0 0 60px -18px rgba(var(--accent-rgb), .35), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.pav-modal::before, .pav-proc::before {
+  content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .85), transparent);
+}
+
+/* ---------------- modal head ---------------- */
+.pav-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pav-head h3 { font: 700 17px "Space Grotesk", sans-serif; letter-spacing: .01em; display: flex; align-items: center; gap: 9px; }
+.pav-head h3 svg { color: var(--accent); }
+.pav-x {
+  width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line-strong);
+  background: rgba(148,163,184,.05); color: var(--text-2); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all .2s;
+}
+.pav-x:hover { color: #fff; border-color: rgba(var(--accent-rgb), .5); background: rgba(var(--accent-rgb), .1); }
+.pav-sub { font-size: 11.5px; color: var(--text-3); margin: 7px 0 16px; line-height: 1.5; }
+
+/* ---------------- crop stage ---------------- */
+.pav-stage { position: relative; width: 100%; display: flex; justify-content: center; }
+.pav-canvas {
+  width: min(100%, 312px); aspect-ratio: 1; border-radius: 18px; display: block;
+  background: radial-gradient(circle at 50% 40%, rgba(var(--accent-rgb), .09), rgba(8,12,24,.7) 75%);
+  border: 1px solid rgba(var(--accent-rgb), .22);
+  cursor: grab; touch-action: none; outline: none;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.45);
+}
+.pav-canvas:active { cursor: grabbing; }
+.pav-canvas:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .25), inset 0 0 40px rgba(0,0,0,.45); }
+.pav-draghint {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text-2); background: rgba(8,12,24,.78); border: 1px solid var(--line-strong);
+  padding: 4px 11px; border-radius: 14px; pointer-events: none;
+  transition: opacity .5s;
+}
+.pav-draghint.hide { opacity: 0; }
+
+/* ---------------- tools ---------------- */
+.pav-zoomrow { display: flex; align-items: center; gap: 11px; margin-top: 16px; }
+.pav-tbtn {
+  width: 34px; height: 34px; flex: none; border-radius: 11px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: rgba(148,163,184,.06); color: var(--text-2);
+  display: flex; align-items: center; justify-content: center; transition: all .22s;
+}
+.pav-tbtn:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), .55); background: rgba(var(--accent-rgb), .1); box-shadow: 0 0 14px rgba(var(--accent-rgb), .25); transform: translateY(-1px); }
+.pav-tbtn:active { transform: translateY(0) scale(.95); }
+.pav-tbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.pav-range { flex: 1; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 5px; background: linear-gradient(90deg, var(--emerald), var(--accent)) 0 0 / var(--fill, 30%) 100% no-repeat, rgba(148,163,184,.16); cursor: pointer; }
+.pav-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 17px; height: 17px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(0,0,0,.5), 0 0 10px rgba(var(--accent-rgb), .55); transition: transform .15s;
+}
+.pav-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.pav-range::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+
+.pav-toolrow { display: flex; gap: 10px; margin-top: 13px; }
+.pav-toolrow .btn { flex: 1; padding: 9px 12px; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+
+/* ---------------- modal footer ---------------- */
+.pav-foot { display: flex; gap: 11px; margin-top: 20px; }
+.pav-foot .btn { flex: 1; }
+.pav-foot .btn-ghost { flex: .8; }
+
+/* ---------------- processing view ---------------- */
+.pav-proc { text-align: center; padding: 34px 30px 28px; }
+.pav-proc-ring { width: 62px; height: 62px; margin: 0 auto 17px; position: relative; }
+.pav-proc-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(var(--accent-rgb), .16); border-top-color: var(--accent); animation: spin 1s linear infinite; }
+.pav-proc-ring::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 3px solid rgba(22,224,161,.12); border-bottom-color: var(--emerald); animation: spin 1.6s linear infinite reverse; }
+.pav-proc-title { font: 700 16.5px "Space Grotesk", sans-serif; }
+.pav-proc-stage { min-height: 18px; font-size: 12.5px; color: var(--text-2); margin: 8px 0 18px; font-family: "JetBrains Mono", monospace; letter-spacing: .02em; }
+.pav-proc-stage.pop { animation: pavPop .35s ease; }
+@keyframes pavPop { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+.pav-bar { height: 8px; border-radius: 8px; background: rgba(148,163,184,.13); border: 1px solid rgba(148,163,184,.15); overflow: hidden; }
+.pav-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--emerald), var(--accent), #38bdf8); background-size: 200% 100%; animation: pavBarFlow 2.2s linear infinite; border-radius: 8px; box-shadow: 0 0 16px rgba(var(--accent-rgb), .6); transition: width .5s cubic-bezier(.5,0,.25,1); }
+@keyframes pavBarFlow { from { background-position: 0 0; } to { background-position: 200% 0; } }
+.pav-pct { font: 700 24px "JetBrains Mono", monospace; color: var(--text); margin-top: 13px; }
+.pav-pct small { font-size: 12px; color: var(--text-3); font-weight: 600; margin-left: 2px; }
+
+.pav-flash { animation: pavFlash .9s ease; }
+@keyframes pavFlash { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .55); } 60% { box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 520px) {
+  .pav-modal, .pav-proc { padding: 22px 18px 18px; }
+  .pav-toolrow { flex-direction: column; }
+  .pav-foot { flex-direction: column-reverse; }
+  .pav-foot .btn, .pav-foot .btn-ghost { flex: 1; width: 100%; }
+}

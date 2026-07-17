@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id" data-accent="emerald">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Recovery · AUREX</title>
+<meta name="description" content="Recover access to your AUREX institutional account.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l18 10.5v21L24 45 6 34.5v-21L24 3z' fill='%230b1120' stroke='%23d9b45a' stroke-width='2'/%3E%3Cpath d='M24 13l8.5 22h-4.9l-1.7-4.9h-7.6L16.6 35h-4.9L24 13z' fill='%23e3c15c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/auth.css">
+</head>
+<body class="auth-page">
+<div class="bg-stage"></div>
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+<div class="bg-grid"></div>
+<canvas class="particle-canvas" id="particles"></canvas>
+
+<div class="auth-shell">
+  <aside class="auth-showcase">
+    <div class="float-orb o1"></div>
+    <div class="float-orb o2"></div>
+    <div class="float-orb o3"></div>
+    <div class="inner-top" id="brand-slot"></div>
+    <div>
+      <span class="showcase-tag"><span class="status-dot"></span> Security Desk · Account Recovery</span>
+      <h1>Recover access with <em>zero-friction</em> security.</h1>
+      <p class="lede">Instruksi pemulihan dikirim melalui kanal terverifikasi. Tim Security Desk siaga 24/7 untuk akun dengan aset bernilai besar.</p>
+      <div class="showcase-stats">
+        <div class="mini-stat"><b data-count="6" data-format="num" data-duration="1100">0</b><span>Minutes Avg. Recovery</span></div>
+        <div class="mini-stat"><b data-count="2" data-format="num" data-duration="1000">0</b><span>FA Protected Flow</span></div>
+        <div class="mini-stat"><b data-count="1" data-format="num" data-duration="900">0</b><span>Compromised Fund 2017–2026</span></div>
+        <div class="mini-stat"><b data-count="24" data-format="num" data-duration="1000">0</b><span>Hours Security Desk</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="showcase-ticker" id="showcase-ticker" style="height:42px"></div>
+      <div class="showcase-foot">
+        <span class="uptime"><span class="status-dot"></span> Security desk online</span>
+        <span>Anti-phishing code diperlukan</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="auth-panel-side">
+    <div class="panel auth-card glow-edge">
+      <div class="head-row">
+        <div id="brand-slot-mobile"></div>
+        <span class="secure-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l8 3.5v5.6c0 5-3.4 8.6-8 10.4-4.6-1.8-8-5.4-8-10.4V5.5L12 2z"/></svg> Secure Channel</span>
+      </div>
+
+      <h2>Account recovery</h2>
+      <div class="sub">Masukkan identitas akun Anda. Untuk perlindungan, kami tidak mengonfirmasi keberadaan akun apa pun.</div>
+
+      <form id="forgot-form" novalidate>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <div class="control">
+            <svg class="ic lead" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            <input id="f-email" type="email" placeholder="nama@email.com" autocomplete="email">
+          </div>
+          <div class="field-err"></div>
+        </div>
+        <div class="field">
+          <label for="f-username">Username</label>
+          <div class="control">
+            <svg class="ic lead" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 017-7h2a7 7 0 017 7v1"/></svg>
+            <input id="f-username" type="text" placeholder="username" autocomplete="username" spellcheck="false">
+          </div>
+          <div class="field-err"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg ripple" id="forgot-submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 3L3.5 10.5l6.5 3 3 6.5L21 3z"/><path d="M10 13.5L21 3"/></svg>
+          Send Recovery Instructions
+        </button>
+      </form>
+
+      <div class="auth-foot" style="margin-top:20px">
+        <div class="row"><a href="../login/">← Kembali ke Login</a><a href="../register/">Buat akun</a></div>
+        <div>Tidak menerima email? Periksa folder spam atau hubungi Security Desk.<br>© 2017–2026 AUREX Global Ltd.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../config/profile.js"></script>
+<script src="../services/hash.js"></script>
+<script src="../services/storage.js"></script>
+<script src="../services/auth.js"></script>
+<script src="../services/session.js"></script>
+<script src="../utils/format.js"></script>
+<script src="../utils/dom.js"></script>
+<script src="../assets/icons.js"></script>
+<script src="../components/notification/toast.js"></script>
+<script src="../components/market/market-data.js"></script>
+<script src="../components/forms/validators.js"></script>
+<script src="../components/auth/auth-common.js"></script>
+<script src="../components/auth/forgot-form.js"></script>
+</body>
+</html>

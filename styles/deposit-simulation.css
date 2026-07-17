@@ -1,0 +1,172 @@
+/* ============================================================
+   AUREX — Deposit Desk Module styles (pure overlay, additive)
+   Dark luxury · glassmorphism · menyatu dengan desain bawaan
+   ============================================================ */
+
+/* ---------- overlay & modal ---------- */
+.deps-overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .28s ease;
+  pointer-events: none;
+}
+.deps-overlay.on { opacity: 1; pointer-events: auto; }
+.deps-scrim {
+  position: absolute; inset: 0;
+  background: rgba(4, 8, 18, 0.72);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  animation: depsFadeIn .3s ease;
+}
+.deps-oc {
+  position: relative; z-index: 2;
+  width: min(430px, calc(100vw - 34px));
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(19, 27, 46, 0.92), rgba(9, 14, 26, 0.94));
+  border: 1px solid rgba(227, 193, 92, 0.16);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03) inset, 0 0 60px rgba(227, 193, 92, 0.05) inset;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  transform: translateY(14px) scale(.985);
+  transition: transform .34s cubic-bezier(.2, .9, .25, 1.1);
+  overflow: hidden;
+}
+.deps-overlay.on .deps-oc { transform: translateY(0) scale(1); }
+
+.deps-modal, .deps-proc, .deps-success { padding: 30px 28px 26px; text-align: center; position: relative; }
+.deps-modal h3, .deps-success h3 {
+  margin: 14px 0 4px; font-size: 19px; font-weight: 800; letter-spacing: .2px;
+  background: linear-gradient(120deg, #f3e5b8, #e3c15c 55%, #b98f2f);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.deps-sub { font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold, #e3c15c); font-weight: 600; margin-bottom: 10px; }
+.deps-copy { font-size: 12.5px; color: var(--text-3, #8e9cb8); line-height: 1.75; margin-bottom: 18px; }
+.deps-x {
+  position: absolute; top: 14px; right: 14px; width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line, rgba(140,160,200,.14)); border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03); color: var(--text-3, #8e9cb8); cursor: pointer;
+  transition: all .2s ease;
+}
+.deps-x:hover { color: #fff; border-color: rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.07); }
+.deps-m-ic {
+  width: 60px; height: 60px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 18px; color: var(--gold, #e3c15c);
+  background: radial-gradient(120px 60px at 50% 0%, rgba(227, 193, 92, 0.18), transparent),
+              linear-gradient(160deg, rgba(227, 193, 92, 0.12), rgba(227, 193, 92, 0.03));
+  border: 1px solid rgba(227, 193, 92, 0.28);
+  box-shadow: 0 0 34px rgba(227, 193, 92, 0.12);
+}
+
+/* ---------- 2FA digit boxes ---------- */
+.deps-otp { display: flex; gap: 12px; justify-content: center; margin: 6px 0 12px; }
+.deps-otp input {
+  width: 56px; height: 62px; text-align: center;
+  font-size: 24px; font-weight: 800; font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  color: var(--text, #eaf0fb);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--line-strong, rgba(140, 160, 200, 0.22));
+  border-radius: 14px; outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .16s ease, background .2s ease;
+  caret-color: var(--gold, #e3c15c);
+}
+.deps-otp input:focus {
+  border-color: var(--gold, #e3c15c);
+  box-shadow: 0 0 0 3px rgba(227, 193, 92, 0.16), 0 0 22px rgba(227, 193, 92, 0.12);
+  background: rgba(227, 193, 92, 0.05);
+  transform: translateY(-2px);
+}
+.deps-otp input.filled { border-color: rgba(22, 224, 161, 0.5); color: #fff; }
+.deps-otp.err input { animation: depsShake .5s ease; border-color: rgba(255, 95, 109, 0.65) !important; }
+.deps-otp.ok input { border-color: rgba(22, 224, 161, 0.75) !important; box-shadow: 0 0 18px rgba(22, 224, 161, 0.18); }
+.deps-otp-err {
+  display: none; font-size: 12.5px; line-height: 1.6; font-weight: 600;
+  color: var(--down, #ff5f6d); margin: 2px 0 4px;
+}
+.deps-otp-err.show { display: block; animation: depsFadeIn .3s ease; }
+.deps-actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+
+/* ---------- processing stages ---------- */
+.deps-ring {
+  width: 62px; height: 62px; margin: 2px auto 4px;
+  border-radius: 50%;
+  border: 3px solid rgba(227, 193, 92, 0.16);
+  border-top-color: var(--gold, #e3c15c);
+  border-right-color: rgba(227, 193, 92, 0.55);
+  animation: depsSpin 0.9s linear infinite;
+  box-shadow: 0 0 30px rgba(227, 193, 92, 0.1);
+}
+.deps-ring.done {
+  animation: depsRingDone .5s ease forwards;
+  border-color: rgba(22, 224, 161, 0.8); border-top-color: #16e0a1;
+  box-shadow: 0 0 30px rgba(22, 224, 161, 0.25);
+}
+.deps-proc-title { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--text, #eaf0fb); }
+.deps-stage { margin-top: 9px; font-size: 12.5px; color: var(--gold, #e3c15c); font-weight: 600; min-height: 19px; }
+.deps-stage.pop { animation: depsStagePop .35s ease; }
+.deps-bar {
+  position: relative; height: 7px; border-radius: 99px; margin: 16px 8px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+.deps-bar i {
+  display: block; height: 100%; width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b98f2f, #e3c15c 45%, #f6e2a0 60%, #e3c15c);
+  box-shadow: 0 0 14px rgba(227, 193, 92, 0.45);
+  transition: width .18s ease;
+  position: relative;
+}
+.deps-bar i::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: depsShine 1.2s linear infinite;
+}
+.deps-pct { font-size: 20px; font-weight: 800; color: var(--text, #eaf0fb); font-family: 'JetBrains Mono', monospace; }
+.deps-pct small { font-size: 12px; color: var(--text-3, #8e9cb8); margin-left: 2px; }
+
+/* ---------- success ---------- */
+.deps-check-wrap { display: flex; justify-content: center; margin-bottom: 6px; }
+.deps-check {
+  width: 74px; height: 74px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #052e1f;
+  background: radial-gradient(90px 50px at 50% 0%, #7df5cd, #16e0a1 60%, #0aa678);
+  box-shadow: 0 0 0 8px rgba(22, 224, 161, 0.1), 0 0 44px rgba(22, 224, 161, 0.35);
+  animation: depsCheckPop .55s cubic-bezier(.2, 1.4, .3, 1) both;
+}
+.deps-copy { margin-bottom: 16px; }
+.deps-sum {
+  text-align: left; padding: 14px 16px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line, rgba(140, 160, 200, 0.12));
+}
+.deps-sum .kv { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 7px 0; }
+.deps-sum .kv + .kv { border-top: 1px dashed rgba(140, 160, 200, 0.1); }
+.deps-sum .k { font-size: 12px; color: var(--text-3, #8e9cb8); }
+.deps-sum .v { font-size: 12.5px; color: var(--text, #eaf0fb); font-weight: 600; }
+
+/* ---------- recent rows & busy state ---------- */
+.deps-row { animation: depsRowIn .45s ease; }
+#dep-submit.deps-busy { opacity: .85; pointer-events: none; filter: saturate(1.1); }
+
+/* ---------- keyframes ---------- */
+@keyframes depsFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes depsSpin { to { transform: rotate(360deg); } }
+@keyframes depsShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+@keyframes depsStagePop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes depsShine { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+@keyframes depsCheckPop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes depsRowIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes depsRingDone { to { transform: scale(1.06); opacity: .9; } }
+
+@media (max-width: 460px) {
+  .deps-otp input { width: 48px; height: 54px; font-size: 21px; }
+  .deps-actions .btn { flex: 1; }
+}

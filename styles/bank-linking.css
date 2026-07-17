@@ -1,0 +1,41 @@
+/* ============================================================
+   AUREX — Bank Linking Module (add-on, non-destructive)
+   Khusus username "astikaratukl". Overlay/modal/OTP/progress
+   memakai class desain bawaan platform (wds-* / base tokens);
+   file ini hanya menambah elemen khas bank-linking.
+   ============================================================ */
+
+/* ---------------- status pada method cards ---------------- */
+.bl-ver, .bl-none {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 10px; white-space: nowrap;
+}
+.bl-ver { color: var(--emerald); background: rgba(22,224,161,.1); border: 1px solid rgba(22,224,161,.4); }
+.bl-none { color: var(--text-3); background: rgba(148,163,184,.08); border: 1px dashed rgba(148,163,184,.35); }
+.method-card.bl-dim { opacity: .62; filter: saturate(.55); }
+.method-card.bl-dim:hover { opacity: .85; filter: none; }
+.method-card .m-fee { min-height: 18px; }
+
+/* ---------------- add bank button ---------------- */
+.bl-add { margin-top: 14px; border-style: dashed; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.bl-add:hover { border-color: rgba(var(--accent-rgb), .55); color: var(--accent); }
+.bl-add svg { flex: none; }
+
+/* ---------------- form error shake (field bawaan) ---------------- */
+.field.error .control { animation: wdsShake .45s cubic-bezier(.36,.07,.19,.97); }
+.field.error .field-err { color: #fb7185; }
+
+/* ---------------- success recap ---------------- */
+.bl-recap {
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  margin: 2px 0 14px; padding: 11px 13px; border-radius: var(--r-md);
+  background: rgba(22,224,161,.06); border: 1px solid rgba(22,224,161,.28);
+  font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--text-2);
+}
+.bl-recap b { color: var(--text); font-family: "Space Grotesk", sans-serif; }
+.bl-stline { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); }
+
+/* ---------------- patched-number pulse ---------------- */
+.sim-num-pulse { animation: simNumPulse .8s ease; }
+@keyframes simNumPulse { 0% { color: var(--accent); text-shadow: 0 0 14px rgba(var(--accent-rgb), .65); } 100% { color: inherit; text-shadow: none; } }

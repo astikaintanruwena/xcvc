@@ -1,0 +1,139 @@
+/* ============================================================
+   AUREX — Trading Simulation styles (add-on module)
+   Dark glass · gold accent · animasi: live price flash,
+   candlestick overlay, smooth transitions, order stages,
+   profit glow, loss fade, ripple (bawaan), spinner.
+   ============================================================ */
+
+/* ---------- keyframes ---------- */
+@keyframes trsxFadeUp { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes trsxFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes trsxPop { 0% { transform: scale(.82); opacity: 0; } 62% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes trsxRingSpin { to { transform: rotate(360deg); } }
+@keyframes trsxFlashUp {
+  0% { background: rgba(22, 224, 161, .22); box-shadow: 0 0 0 rgba(22,224,161,0); }
+  30% { box-shadow: 0 0 14px rgba(22, 224, 161, .35); }
+  100% { background: transparent; box-shadow: 0 0 0 rgba(22,224,161,0); }
+}
+@keyframes trsxFlashDown {
+  0% { background: rgba(255, 95, 109, .20); box-shadow: 0 0 0 rgba(255,95,109,0); }
+  30% { box-shadow: 0 0 14px rgba(255, 95, 109, .32); }
+  100% { background: transparent; box-shadow: 0 0 0 rgba(255,95,109,0); }
+}
+@keyframes trsxGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(22, 224, 161, 0); }
+  50% { box-shadow: 0 0 18px rgba(22, 224, 161, .25); }
+}
+@keyframes trsxLossFade { 0% { opacity: 1; } 60% { opacity: .55; } 100% { opacity: 1; } }
+@keyframes trsxNewRow {
+  0% { background: rgba(227, 193, 92, .16); }
+  100% { background: transparent; }
+}
+@keyframes trsxShimmerBar { 0% { background-position: -300px 0; } 100% { background-position: 300px 0; } }
+
+/* ---------- flash harga ---------- */
+.trsx-flash-up { animation: trsxFlashUp .5s ease; color: var(--up, #16e0a1) !important; border-radius: 6px; }
+.trsx-flash-down { animation: trsxFlashDown .5s ease; color: var(--down, #ff5f6d) !important; border-radius: 6px; }
+
+/* ---------- overlay canvas chart hidup ---------- */
+.chart-frame { position: relative; }
+.trsx-canvas {
+  position: absolute; inset: 0; width: 100%;
+  z-index: 3; border-radius: 8px; pointer-events: none;
+  animation: trsxFadeIn .5s ease;
+}
+
+/* ---------- tombol submit saat order berjalan ---------- */
+#ws-submit.trsx-busy { opacity: .75; pointer-events: none; filter: saturate(.85); }
+
+/* ---------- leverage selector ---------- */
+.trsx-lev {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 10px 0 2px; padding: 9px 11px;
+  border: 1px dashed rgba(88, 104, 138, .3); border-radius: 12px;
+  background: rgba(255, 255, 255, .018);
+  animation: trsxFadeUp .4s ease both;
+}
+.trsx-lev-label { font-size: 10.5px; color: var(--text-3); text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
+.trsx-lev .chip { cursor: pointer; user-select: none; }
+.trsx-lev .chip.active { border-color: rgba(227, 193, 92, .5); color: var(--gold, #e3c15c); }
+.trsx-lev-note { margin-left: auto; font-size: 11px; color: var(--gold, #e3c15c); font-weight: 600; font-family: var(--font-mono, monospace); }
+
+/* ---------- grid panel desk ---------- */
+.trsx-grid {
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-top: 18px;
+  animation: trsxFadeUp .5s cubic-bezier(.22, .8, .32, 1) both;
+}
+@media (max-width: 1180px) { .trsx-grid { grid-template-columns: 1fr; } }
+.trsx-panel { min-height: 240px; }
+.trsx-panel.glow-edge { animation: trsxGlowPulse 4.2s ease-in-out infinite; }
+.trsx-scroll { max-height: 372px; overflow-y: auto; scroll-behavior: smooth; margin: 0 -8px; padding: 0 8px; }
+.trsx-scroll::-webkit-scrollbar { width: 7px; }
+.trsx-scroll::-webkit-scrollbar-thumb { background: rgba(120, 138, 170, .25); border-radius: 6px; }
+
+.trsx-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; border-radius: 10px; padding: 0 6px;
+  background: rgba(22, 224, 161, .14); color: var(--up, #16e0a1);
+  font-size: 11px; font-weight: 800; vertical-align: middle;
+}
+.trsx-snd {
+  display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
+  background: rgba(255, 255, 255, .045); color: var(--text-2);
+  width: 30px; height: 26px; justify-content: center; border-radius: 8px;
+  transition: color .18s ease, background .18s ease;
+}
+.trsx-snd:hover { color: var(--gold, #e3c15c); background: rgba(227, 193, 92, .1); }
+
+.trsx-tbl td { vertical-align: middle; }
+.trsx-row td { transition: background .2s ease; }
+.trsx-row:hover td { background: rgba(227, 193, 92, .045); }
+.trsx-row-new { animation: trsxNewRow 1.4s ease both; }
+.trsx-cur, .trsx-pnl { transition: color .18s ease; }
+
+/* ---------- overlay order stages ---------- */
+.trsx-overlay { position: fixed; inset: 0; z-index: 1350; display: flex; align-items: center; justify-content: center; }
+.trsx-scrim {
+  position: absolute; inset: 0; background: rgba(5, 8, 14, .66);
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  opacity: 0; transition: opacity .26s ease;
+}
+.trsx-overlay.on .trsx-scrim { opacity: 1; }
+.trsx-oc { position: relative; z-index: 2; transform: translateY(14px) scale(.98); opacity: 0; transition: all .3s cubic-bezier(.22, .8, .32, 1); }
+.trsx-overlay.on .trsx-oc { transform: none; opacity: 1; }
+
+.trsx-proc {
+  width: min(360px, 92vw); text-align: center;
+  background: linear-gradient(160deg, rgba(21, 26, 40, .94), rgba(12, 15, 24, .96));
+  border: 1px solid rgba(88, 104, 138, .32); border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(227, 193, 92, .05);
+  padding: 30px 26px 24px;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.trsx-ring {
+  width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 50%;
+  border: 3px solid rgba(227, 193, 92, .15);
+  border-top-color: var(--gold, #e3c15c);
+  animation: trsxRingSpin .95s linear infinite;
+  position: relative; transition: border-color .3s ease;
+}
+.trsx-ring.done { animation: none; border-color: rgba(22, 224, 161, .8); }
+.trsx-ring.done::after {
+  content: ''; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316e0a1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/34px no-repeat;
+  animation: trsxPop .45s cubic-bezier(.3, 1.4, .5, 1) both;
+}
+.trsx-proc-title { font-family: var(--font-display, inherit); font-weight: 800; font-size: 15.5px; letter-spacing: .01em; }
+.trsx-stage {
+  margin-top: 9px; font-size: 12.5px; color: var(--gold, #e3c15c); font-weight: 600; min-height: 18px;
+}
+.trsx-stage.pop { animation: trsxPop .4s cubic-bezier(.3, 1.4, .5, 1) both; }
+.trsx-stage.filled { color: var(--up, #16e0a1); font-weight: 800; letter-spacing: .02em; }
+.trsx-bar { margin: 18px auto 0; width: 86%; height: 7px; border-radius: 6px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.trsx-bar i {
+  display: block; height: 100%; width: 0; border-radius: 6px;
+  background: linear-gradient(90deg, #b98f2e, #e3c15c 55%, #f3dc9a);
+  transition: width .18s ease;
+}
+.trsx-pct { margin-top: 9px; font-family: var(--font-display, inherit); font-weight: 800; font-size: 15px; color: var(--text-1); }
+.trsx-pct small { font-size: 10px; color: var(--text-3); margin-left: 2px; }

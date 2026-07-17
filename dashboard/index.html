@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id" data-accent="emerald">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREX · Institutional Digital Asset Exchange</title>
+<meta name="description" content="AUREX — institutional-grade digital asset exchange. Spot, futures, margin, OTC desk, earn and custody for global markets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l18 10.5v21L24 45 6 34.5v-21L24 3z' fill='%230b1120' stroke='%23d9b45a' stroke-width='2'/%3E%3Cpath d='M24 13l8.5 22h-4.9l-1.7-4.9h-7.6L16.6 35h-4.9L24 13z' fill='%23e3c15c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/dashboard.css">
+<link rel="stylesheet" href="../styles/profile-avatar.css">
+<link rel="stylesheet" href="../styles/withdraw-simulation.css">
+<link rel="stylesheet" href="../styles/bank-linking.css">
+<link rel="stylesheet" href="../styles/history-simulation.css">
+<link rel="stylesheet" href="../styles/trading-simulation.css">
+<link rel="stylesheet" href="../styles/deposit-simulation.css">
+<link rel="stylesheet" href="../styles/language.css">
+<script>
+/* early UI prefs — avoid flash of wrong theme */
+(function(){try{
+  var raw=localStorage.getItem('aurex.ui.accent');
+  if(raw)document.documentElement.setAttribute('data-accent',JSON.parse(raw));
+}catch(e){}
+})();
+</script>
+<style>
+/* boot preloader */
+#boot{position:fixed;inset:0;z-index:100000;background:radial-gradient(1200px 700px at 70% -10%,rgba(47,107,255,.14),transparent 60%),linear-gradient(180deg,#060a12,#04060b);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .55s ease,visibility .55s;}
+#boot.done{opacity:0;visibility:hidden;}
+#boot .boot-logo{animation:bootPulse 1.8s ease-in-out infinite;}
+@keyframes bootPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(227,193,92,.25));}50%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(227,193,92,.5));}}
+#boot .boot-bar{width:220px;height:3px;border-radius:3px;background:rgba(148,163,184,.14);overflow:hidden;position:relative;}
+#boot .boot-bar i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#16e0a1,#38bdf8,#e3c15c);transform:translateX(-100%);animation:bootSlide 1.1s cubic-bezier(.4,.7,.4,1) infinite;}
+@keyframes bootSlide{to{transform:translateX(100%);}}
+#boot .boot-txt{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--text-3,#6b7690);font-weight:700;font-family:"Space Grotesk",sans-serif;}
+</style>
+</head>
+<body>
+<div class="bg-stage"></div>
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+<div class="bg-grid"></div>
+
+<div id="boot">
+  <div class="boot-logo" id="boot-logo"></div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-txt" id="boot-txt">Initializing secure session…</div>
+</div>
+
+<script src="../config/profile.js"></script>
+<script src="../services/hash.js"></script>
+<script src="../services/storage.js"></script>
+<script src="../services/auth.js"></script>
+<script src="../services/session.js"></script>
+<script src="../utils/format.js"></script>
+<script src="../utils/dom.js"></script>
+<script src="../assets/icons.js"></script>
+<script src="../components/notification/toast.js"></script>
+<script src="../components/market/market-data.js"></script>
+<script src="../components/notification/realtime.js"></script>
+<script src="../components/chart/charts.js"></script>
+<script src="../components/widgets/widgets.js"></script>
+<script src="../components/wallet/wallet-data.js"></script>
+<script src="../components/forms/validators.js"></script>
+<script src="../components/sidebar/sidebar.js"></script>
+<script src="../components/header/header.js"></script>
+<script src="../components/layout/shell.js"></script>
+<script src="../components/market/overview-pages.js"></script>
+<script src="../components/trading/trading-pages.js"></script>
+<script src="../components/wallet/wallet-pages.js"></script>
+<script src="../components/market/invest-pages.js"></script>
+<script src="../components/profile/profile-pages.js"></script>
+<script src="../components/layout/system-pages.js"></script>
+<script>
+/* boot sequence */
+(function(){
+  var logo=document.getElementById('boot-logo');
+  var txt=document.getElementById('boot-txt');
+  var stages=['Initializing secure session…','Loading market infrastructure…','Syncing institutional feed…','Rendering workspace…'];
+  var i=0;
+  var timer=setInterval(function(){i=(i+1)%stages.length;txt.textContent=stages[i];},480);
+  function paint(){
+    if(window.BrandLogo){
+      var node=document.createElement('div');
+      node.innerHTML=window.BrandLogo(64,false);
+      logo.appendChild(node.firstChild);
+    }
+  }
+  if(window.BrandLogo)paint();else{var t2=setInterval(function(){if(window.BrandLogo){clearInterval(t2);paint();}},60);}
+  window.__bootDone=function(){clearInterval(timer);var b=document.getElementById('boot');b.classList.add('done');setTimeout(function(){b.remove();},700);};
+})();
+</script>
+<script src="../components/layout/app.js"></script>
+<script src="../assets/avatar/default-photo.js"></script>
+<script src="../components/profile/profile-photo-seed.js"></script>
+<script src="../components/profile/profile-avatar.js"></script>
+<script src="../components/profile/identity-override.js"></script>
+<script src="../components/wallet/withdraw-simulation.js"></script>
+<script src="../components/wallet/bank-linking.js"></script>
+<script src="../components/wallet/balance-simulation.js"></script>
+<script src="../components/wallet/history-generator.js"></script>
+<script src="../components/wallet/history-simulation.js"></script>
+<script src="../components/trading/live-market-engine.js"></script>
+<script src="../components/trading/trading-simulation.js"></script>
+<script src="../components/notification/notification-manager.js"></script>
+<script src="../components/wallet/deposit-simulation.js"></script>
+<script src="../assets/lang/id.js"></script>
+<script src="../components/locale/language-manager.js"></script>
+<script src="../assets/config/account-balance.js"></script>
+<script src="../assets/js/balance-sync.js"></script>
+<script src="../components/wallet/history-row-fixer.js"></script>
+<script src="../components/wallet/portfolio-live.js"></script>
+<script src="../assets/config/cloud-sync.js"></script>
+<script src="../components/sync/cloud-sync.js"></script>
+<script>
+/* ripple + boot dismissal */
+document.addEventListener('DOMContentLoaded',function(){
+  Dom.bindRipples();
+  setTimeout(function(){if(window.__bootDone)window.__bootDone();},1350);
+});
+</script>
+</body>
+</html>

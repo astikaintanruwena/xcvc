@@ -1,0 +1,203 @@
+/* ============================================================
+   AUREX — Auth Simulation UI (overlay layer)
+   Provider sign-in popups, staged loading, maintenance &
+   verification modals. Purely visual layer — no data leaves
+   the browser, no sessions are created.
+   ============================================================ */
+
+.asim-overlay {
+  position: fixed; inset: 0; z-index: 20010;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; transition: opacity .24s ease;
+}
+.asim-overlay.on { opacity: 1; }
+.asim-scrim {
+  position: absolute; inset: 0;
+  background: rgba(3, 5, 10, 0.68);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.asim-card {
+  position: relative; width: min(430px, 94vw);
+  transform: translateY(18px) scale(0.96); opacity: 0;
+  transition: transform .32s cubic-bezier(.2,.9,.3,1.22), opacity .26s ease;
+  max-height: 92vh; overflow: hidden auto;
+}
+.asim-overlay.on .asim-card { transform: none; opacity: 1; }
+.asim-x {
+  position: absolute; top: 12px; right: 12px; z-index: 5;
+  width: 32px; height: 32px; border-radius: 9px; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(148,163,184,.08); color: var(--text-2, #a5b0c5);
+  transition: all .2s;
+}
+.asim-x:hover { background: rgba(255,95,109,.14); color: #ff9aa5; transform: rotate(90deg); }
+
+/* ---------- generic dark modal ---------- */
+.asim-modal {
+  border-radius: 20px; padding: 30px 28px 26px; text-align: center;
+  background: linear-gradient(180deg, rgba(17, 24, 44, 0.97), rgba(9, 13, 25, 0.98));
+  border: 1px solid var(--line-strong, rgba(148,163,184,.16));
+  box-shadow: 0 24px 70px rgba(2, 6, 16, 0.7);
+}
+.asim-modal .asim-ic {
+  width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.asim-modal .asim-ic.warn { background: rgba(255, 95, 109, .12); color: #ff8f9b; border: 1px solid rgba(255,95,109,.28); box-shadow: 0 0 30px rgba(255,95,109,.14); }
+.asim-modal .asim-ic.info { background: rgba(56, 189, 248, .12); color: #7fd4fc; border: 1px solid rgba(56,189,248,.28); box-shadow: 0 0 30px rgba(56,189,248,.12); }
+.asim-modal .asim-ic.shield { background: rgba(227, 193, 92, .12); color: #f2d382; border: 1px solid rgba(227,193,92,.3); box-shadow: 0 0 30px rgba(227,193,92,.12); }
+.asim-modal h3 { font-family: var(--font-display, "Space Grotesk", sans-serif); font-size: 19px; color: #fff; margin-bottom: 8px; }
+.asim-modal p { color: #a5b0c5; font-size: 13.5px; line-height: 1.7; }
+.asim-modal .asim-code {
+  display: inline-block; margin-top: 14px; padding: 6px 14px;
+  font-family: var(--font-mono, monospace); font-size: 12.5px; letter-spacing: .12em; font-weight: 700;
+  color: #f2d382; background: rgba(227,193,92,.08);
+  border: 1px dashed rgba(227,193,92,.45); border-radius: 9px;
+}
+.asim-modal .btn { margin-top: 22px; }
+.asim-modal .asim-sub-note { margin-top: 14px; font-size: 11px; color: #6b7690; }
+
+/* ---------- staged loading view ---------- */
+.asim-load { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 34px 8px 26px; text-align: center; }
+.asim-load-ring {
+  width: 56px; height: 56px; border-radius: 50%; position: relative;
+  border: 3px solid rgba(148,163,184,.14);
+  border-top-color: var(--accent, #16e0a1); border-right-color: var(--accent-2, #38bdf8);
+  animation: asimSpin .8s linear infinite;
+}
+.asim-load-ring::after {
+  content: ""; position: absolute; inset: -11px; border-radius: 50%;
+  border: 1.5px dashed rgba(148,163,184,.22);
+  animation: asimSpin 3.2s linear infinite reverse;
+}
+@keyframes asimSpin { to { transform: rotate(360deg); } }
+.asim-load-title { font-weight: 700; font-size: 14.5px; color: #fff; }
+.asim-load-stage {
+  font-size: 13px; color: #7fd4fc; min-height: 20px; font-weight: 600; letter-spacing: .02em;
+}
+.asim-stage-pop { animation: asimStagePop .4s ease both; }
+@keyframes asimStagePop { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+.asim-load-bar { width: 210px; height: 4px; border-radius: 4px; background: rgba(148,163,184,.14); overflow: hidden; }
+.asim-load-bar i { display: block; height: 100%; width: 0%; border-radius: 4px; background: linear-gradient(90deg, var(--accent,#16e0a1), var(--accent-2,#38bdf8)); box-shadow: 0 0 10px rgba(var(--accent-rgb,22,224,161),.5); transition: width .9s cubic-bezier(.3,.8,.3,1); }
+.asim-load.white .asim-load-title { color: #202124; }
+.asim-load.white .asim-load-stage { color: #1a73e8; }
+.asim-load.white .asim-load-ring { border-color: rgba(0,0,0,.1); border-top-color: #1a73e8; border-right-color: #34a853; }
+.asim-load.white .asim-load-bar { background: rgba(0,0,0,.08); }
+
+/* ---------- provider cards ---------- */
+.asim-prov { border-radius: 16px; overflow: hidden; box-shadow: 0 26px 80px rgba(0, 0, 0, 0.55); position: relative; }
+.asim-prov-body { padding: 30px 34px 24px; }
+.asim-prov fieldset { border: none; margin: 0; padding: 0; }
+.asim-prov input[type="email"], .asim-prov input[type="text"], .asim-prov input[type="tel"] { width: 100%; box-sizing: border-box; }
+.asim-err { display: none; font-size: 12px; margin-top: 7px; font-weight: 500; }
+.asim-prov.err input { border-color: #d93025 !important; animation: asimShake .4s ease; }
+.asim-prov.err .asim-err { display: block; }
+@keyframes asimShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 55%{transform:translateX(5px)} 80%{transform:translateX(-3px)} }
+.asim-prov-foot { padding: 0 34px 22px; font-size: 10.5px; line-height: 1.7; }
+.asim-prov-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; cursor: pointer; font-weight: 600; transition: all .2s; position: relative; overflow: hidden; }
+.asim-prov-action:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.asim-prov-action:active { transform: scale(.98); }
+.asim-prov-action .spinner { border-color: rgba(255,255,255,.25); border-top-color: currentColor; }
+
+/* Google — faithful light sign-in */
+.asim-prov-google { background: #fff; color: #202124; font-family: var(--font-body, Inter, "Segoe UI", sans-serif); }
+.asim-prov-google .asim-x { background: rgba(0,0,0,.05); color: #5f6368; }
+.asim-prov-google .asim-x:hover { background: rgba(217,48,37,.1); color: #d93025; }
+.asim-prov-google .g-logo { width: 30px; height: 30px; margin-bottom: 14px; }
+.asim-prov-google h3 { font-size: 22px; font-weight: 500; letter-spacing: 0; }
+.asim-prov-google .g-sub { margin-top: 6px; color: #5f6368; font-size: 14.5px; }
+.asim-prov-google .g-sub b { color: #202124; }
+.asim-prov-google input {
+  margin-top: 22px; padding: 13.5px 14px; font-size: 15px; color: #202124;
+  border: 1px solid #dadce0; border-radius: 7px; outline: none; transition: all .15s;
+}
+.asim-prov-google input:focus { border-color: #1a73e8; box-shadow: 0 0 0 1px #1a73e8; }
+.asim-prov-google .asim-err { color: #d93025; }
+.asim-prov-google .g-forgot { color: #1a73e8; font-weight: 500; font-size: 13.5px; display: inline-block; margin-top: 9px; cursor: pointer; text-decoration: none; }
+.asim-prov-google .g-forgot:hover { text-decoration: underline; }
+.asim-prov-google .g-more { color: #5f6368; font-size: 12.5px; margin-top: 22px; line-height: 1.65; }
+.asim-prov-google .g-more a { color: #1a73e8; font-weight: 600; text-decoration: none; }
+.asim-prov-google .g-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; }
+.asim-prov-google .g-create { background: none; border: none; color: #1a73e8; font-weight: 600; font-size: 14px; cursor: pointer; padding: 8px 10px; border-radius: 6px; transition: background .2s; }
+.asim-prov-google .g-create:hover { background: rgba(26,115,232,.06); }
+.asim-prov-google .asim-prov-action { background: #1a73e8; color: #fff; padding: 9.5px 24px; border-radius: 20px; font-size: 14px; box-shadow: 0 2px 8px rgba(26,115,232,.28); }
+.asim-prov-google .asim-prov-foot { color: #80868b; }
+
+/* Apple — clean light */
+.asim-prov-apple { background: #fff; color: #1d1d1f; }
+.asim-prov-apple .asim-x { background: rgba(0,0,0,.05); color: #6e6e73; }
+.asim-prov-apple .a-logo { width: 26px; height: 30px; margin-bottom: 13px; }
+.asim-prov-apple h3 { font-size: 21px; font-weight: 600; }
+.asim-prov-apple .a-sub { margin-top: 5px; color: #6e6e73; font-size: 14px; }
+.asim-prov-apple input {
+  margin-top: 22px; padding: 13px 14px; font-size: 15px; color: #1d1d1f;
+  border: 1px solid #d2d2d7; border-radius: 11px; outline: none;
+}
+.asim-prov-apple input:focus { border-color: #0071e3; box-shadow: 0 0 0 3px rgba(0,113,227,.16); }
+.asim-prov-apple .asim-err { color: #d70015; }
+.asim-prov-apple .asim-prov-action { margin-top: 18px; width: 100%; background: #0071e3; color: #fff; padding: 13px; border-radius: 12px; font-size: 15px; }
+.asim-prov-apple .a-links { margin-top: 14px; text-align: center; font-size: 12.5px; }
+.asim-prov-apple .a-links a { color: #0066cc; text-decoration: none; }
+.asim-prov-apple .asim-prov-foot { color: #86868b; }
+
+/* Telegram */
+.asim-prov-telegram { background: linear-gradient(160deg, #29a9eb, #1c8cd4 60%, #1473b5); color: #fff; }
+.asim-prov-telegram .t-plane { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; background: rgba(255,255,255,.16); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.asim-prov-telegram h3 { font-size: 21px; font-weight: 700; text-align: center; }
+.asim-prov-telegram .t-sub { margin-top: 6px; color: rgba(255,255,255,.82); font-size: 13.5px; text-align: center; line-height: 1.6; }
+.asim-prov-telegram input {
+  margin-top: 20px; padding: 13px 16px; font-size: 15px; color: #fff; background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.28); border-radius: 12px; outline: none;
+}
+.asim-prov-telegram input::placeholder { color: rgba(255,255,255,.6); }
+.asim-prov-telegram input:focus { border-color: #fff; background: rgba(255,255,255,.16); }
+.asim-prov-telegram .asim-err { color: #ffe08a; }
+.asim-prov-telegram .asim-prov-action { margin-top: 18px; width: 100%; background: #fff; color: #1b87c8; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 700; }
+.asim-prov-telegram .asim-prov-foot { color: rgba(255,255,255,.72); }
+.asim-prov-telegram .asim-x { background: rgba(255,255,255,.14); color: #fff; }
+.asim-prov-telegram .asim-load .asim-load-ring { border-color: rgba(255,255,255,.25); border-top-color: #fff; border-right-color: rgba(255,255,255,.85); }
+.asim-prov-telegram .asim-load .asim-load-stage, .asim-prov-telegram .asim-load .asim-load-title { color: #fff; }
+.asim-prov-telegram .asim-load-bar { background: rgba(255,255,255,.2); }
+.asim-prov-telegram .asim-load-bar i { background: #fff; }
+
+/* GitHub */
+.asim-prov-github { background: #0d1117; color: #e6edf3; border: 1px solid #30363d; }
+.asim-prov-github .g-mark { width: 56px; height: 56px; margin: 0 auto 15px; border-radius: 16px; background: #161b22; border: 1px solid #30363d; display: flex; align-items: center; justify-content: center; }
+.asim-prov-github h3 { font-size: 20px; font-weight: 600; text-align: center; }
+.asim-prov-github .gh-sub { margin-top: 6px; color: #8b949e; font-size: 13.5px; text-align: center; }
+.asim-prov-github input {
+  margin-top: 18px; padding: 12.5px 15px; font-size: 14.5px; color: #e6edf3; background: #0d1117;
+  border: 1px solid #30363d; border-radius: 8px; outline: none;
+}
+.asim-prov-github input:focus { border-color: #58a6ff; box-shadow: 0 0 0 3px rgba(88,166,255,.2); }
+.asim-prov-github .asim-err { color: #ff7b72; }
+.asim-prov-github .asim-prov-action { margin-top: 16px; width: 100%; background: #238636; color: #fff; padding: 12.5px; border-radius: 8px; font-size: 14.5px; }
+.asim-prov-github .asim-prov-foot { color: #8b949e; }
+.asim-prov-github .asim-load .asim-load-title { color: #e6edf3; }
+.asim-prov-github .asim-load .asim-load-stage { color: #58a6ff; }
+
+/* Phone (AUREX native) */
+.asim-prov-phone { background: linear-gradient(180deg, rgba(17,24,44,.98), rgba(9,13,25,.99)); border: 1px solid var(--line-strong); color: var(--text, #e9edf6); }
+.asim-prov-phone .p-ic { width: 58px; height: 58px; margin: 0 auto 15px; border-radius: 17px; background: rgba(22,224,161,.1); border: 1px solid rgba(22,224,161,.3); color: #16e0a1; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 26px rgba(22,224,161,.14); }
+.asim-prov-phone h3 { font-size: 20px; text-align: center; color: #fff; }
+.asim-prov-phone .ph-sub { margin-top: 6px; color: #a5b0c5; font-size: 13px; text-align: center; }
+.asim-prov-phone .ph-row { display: grid; grid-template-columns: 96px 1fr; gap: 9px; margin-top: 18px; }
+.asim-prov-phone .ph-row .ctl {
+  background: rgba(7,11,20,.8); border: 1px solid var(--line-strong); border-radius: 11px;
+  color: #e9edf6; padding: 12.5px 13px; font-size: 14.5px; outline: none; text-align: center;
+}
+.asim-prov-phone .ph-row input { padding: 12.5px 14px; font-size: 15px; color: #e9edf6; background: rgba(7,11,20,.8); border: 1px solid var(--line-strong); border-radius: 11px; outline: none; }
+.asim-prov-phone .ph-row input:focus, .asim-prov-phone .ph-row .ctl:focus { border-color: rgba(22,224,161,.55); box-shadow: 0 0 0 3px rgba(22,224,161,.14); }
+.asim-prov-phone .asim-err { color: #ff8f9b; display: none; text-align: center; }
+.asim-prov-phone .asim-prov-action { margin-top: 17px; width: 100%; background: linear-gradient(120deg, #16e0a1, #0aa678); color: #03150d; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 800; }
+.asim-prov-phone .asim-prov-foot { color: #6b7690; }
+
+/* register failure accent */
+.asim-modal .asim-ic.fail { background: rgba(255, 95, 109, .12); color: #ff8f9b; border: 1px solid rgba(255,95,109,.3); animation: asimThrob 1.8s ease-in-out infinite; }
+@keyframes asimThrob { 0%,100% { box-shadow: 0 0 18px rgba(255,95,109,.12); } 50% { box-shadow: 0 0 36px rgba(255,95,109,.32); } }
+
+@media (max-width: 480px) {
+  .asim-card { width: 96vw; }
+  .asim-prov-body { padding: 24px 22px 18px; }
+  .asim-prov-foot { padding: 0 22px 18px; }
+}

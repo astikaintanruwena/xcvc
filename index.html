@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREX — Institutional Digital Asset Exchange</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l18 10.5v21L24 45 6 34.5v-21L24 3z' fill='%230b1120' stroke='%23d9b45a' stroke-width='2'/%3E%3Cpath d='M24 13l8.5 22h-4.9l-1.7-4.9h-7.6L16.6 35h-4.9L24 13z' fill='%23e3c15c'/%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;height:100%;background:#04060b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;font-family:"Space Grotesk",system-ui,sans-serif;}
+  .ring{width:44px;height:44px;border-radius:50%;border:3px solid rgba(148,163,184,.15);border-top-color:#16e0a1;border-right-color:#38bdf8;animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  p{color:#6b7690;font-size:11px;letter-spacing:.28em;text-transform:uppercase;margin:0;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="ring"></div>
+<p>Loading AUREX</p>
+<script src="config/profile.js"></script>
+<script src="services/hash.js"></script>
+<script src="services/storage.js"></script>
+<script src="services/auth.js"></script>
+<script src="services/session.js"></script>
+<script>
+(function () {
+  try {
+    var session = SessionService.current();
+    if (session) { location.replace('dashboard/index.html'); return; }
+  } catch (e) {}
+  location.replace('login/index.html');
+})();
+</script>
+</body>
+</html>

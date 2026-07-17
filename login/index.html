@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id" data-accent="emerald">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In · AUREX — Institutional Digital Asset Exchange</title>
+<meta name="description" content="Secure access to AUREX — institutional-grade digital asset exchange for Indonesia and the world.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l18 10.5v21L24 45 6 34.5v-21L24 3z' fill='%230b1120' stroke='%23d9b45a' stroke-width='2'/%3E%3Cpath d='M24 13l8.5 22h-4.9l-1.7-4.9h-7.6L16.6 35h-4.9L24 13z' fill='%23e3c15c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/auth.css">
+<link rel="stylesheet" href="../styles/auth-simulation.css">
+</head>
+<body class="auth-page">
+<div class="bg-stage"></div>
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+<div class="bg-grid"></div>
+<canvas class="particle-canvas" id="particles"></canvas>
+
+<div class="auth-shell">
+
+  <!-- ==================== SHOWCASE ==================== -->
+  <aside class="auth-showcase">
+    <div class="float-orb o1"></div>
+    <div class="float-orb o2"></div>
+    <div class="float-orb o3"></div>
+
+    <div class="inner-top" id="brand-slot"></div>
+
+    <div>
+      <span class="showcase-tag"><span class="status-dot"></span> Institutional Grade · Est. 2017</span>
+      <h1>Trade the world of <em>digital assets</em> with sovereign-grade infrastructure.</h1>
+      <p class="lede">Spot, futures, margin, dan OTC desk dengan likuiditas institusional terdalam di Asia Tenggara. Dipercaya oleh 8.4 juta investor di 180+ negara.</p>
+
+      <div class="showcase-stats">
+        <div class="mini-stat"><b data-count="4920000000000" data-format="compact$" data-duration="1400">$0</b><span>Assets Under Custody</span></div>
+        <div class="mini-stat"><b data-count="312600000000" data-format="compact$" data-duration="1400">$0</b><span>24h Trading Volume</span></div>
+        <div class="mini-stat"><b data-count="8400000" data-format="compact" data-duration="1500">0</b><span>Verified Traders</span></div>
+        <div class="mini-stat"><b data-count="99.996" data-format="pct3" data-duration="1500">0</b><span>Uptime · 90 Days</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="showcase-ticker" id="showcase-ticker" style="height:42px"></div>
+      <div class="showcase-foot">
+        <span class="uptime"><span class="status-dot"></span> All markets open</span>
+        <span>Jakarta · Singapore · Hong Kong · London</span>
+        <span>ISO 27001 · SOC 2 Type II</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== LOGIN CARD ==================== -->
+  <main class="auth-panel-side">
+    <div class="panel auth-card glow-edge">
+      <div class="head-row">
+        <div id="brand-slot-mobile"></div>
+        <span class="secure-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l8 3.5v5.6c0 5-3.4 8.6-8 10.4-4.6-1.8-8-5.4-8-10.4V5.5L12 2z"/></svg> 256-bit TLS</span>
+      </div>
+
+      <h2>Welcome back</h2>
+      <div class="sub">Masuk ke akun institusional Anda. Baru di AUREX? <a href="../register/">Buat akun</a>.</div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="username">Username / Email</label>
+          <div class="control">
+            <svg class="ic lead" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 017-7h2a7 7 0 017 7v1"/></svg>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="Masukkan username atau email" spellcheck="false">
+          </div>
+          <div class="field-err"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="control">
+            <svg class="ic lead" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password">
+            <button type="button" class="trail-btn" data-toggle-pw aria-label="Show password"></button>
+          </div>
+          <div class="field-err"></div>
+        </div>
+
+        <div class="login-meta">
+          <label class="check"><input type="checkbox" id="remember"><span class="box"></span> Remember me</label>
+          <a href="../forgot-password/">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg ripple" id="login-submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          Login
+        </button>
+      </form>
+
+      <div class="sso-label">atau lanjutkan dengan</div>
+      <div class="sso-grid" id="sso-grid"></div>
+
+      <div class="auth-foot">
+        <div class="row">
+          <a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">AML & Compliance</a>
+        </div>
+        <div>© 2017–2026 AUREX Global Ltd. · Licensed Digital Asset Exchange<br>17 Juli 2026 · Sesi aman aktif dari Jakarta, Indonesia</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../config/profile.js"></script>
+<script src="../services/hash.js"></script>
+<script src="../services/storage.js"></script>
+<script src="../services/auth.js"></script>
+<script src="../services/session.js"></script>
+<script src="../utils/format.js"></script>
+<script src="../utils/dom.js"></script>
+<script src="../assets/icons.js"></script>
+<script src="../components/notification/toast.js"></script>
+<script src="../components/market/market-data.js"></script>
+<script src="../components/forms/validators.js"></script>
+<script src="../components/auth/auth-common.js"></script>
+<script src="../components/auth/login-form.js"></script>
+<script src="../components/auth/auth-simulation.js"></script>
+</body>
+</html>

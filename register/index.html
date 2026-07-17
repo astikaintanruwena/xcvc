@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id" data-accent="emerald">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account · AUREX — Institutional Digital Asset Exchange</title>
+<meta name="description" content="Open your institutional account at AUREX — global digital asset exchange.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l18 10.5v21L24 45 6 34.5v-21L24 3z' fill='%230b1120' stroke='%23d9b45a' stroke-width='2'/%3E%3Cpath d='M24 13l8.5 22h-4.9l-1.7-4.9h-7.6L16.6 35h-4.9L24 13z' fill='%23e3c15c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/auth.css">
+<link rel="stylesheet" href="../styles/register-wizard.css">
+</head>
+<body class="auth-page">
+<div class="bg-stage"></div>
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+<div class="bg-grid"></div>
+<canvas class="particle-canvas" id="particles"></canvas>
+
+<div class="auth-shell">
+
+  <!-- showcase -->
+  <aside class="auth-showcase">
+    <div class="float-orb o1"></div>
+    <div class="float-orb o2"></div>
+    <div class="float-orb o3"></div>
+    <div class="inner-top" id="brand-slot"></div>
+    <div>
+      <span class="showcase-tag"><span class="status-dot"></span> Onboarding · Institutional Desk</span>
+      <h1>Open your gateway to <em>institutional markets</em>.</h1>
+      <p class="lede">Verifikasi bertingkat dengan standar kepatuhan penuh BAPPEBTI, AML internasional, dan perlindungan asuransi aset hingga $400 juta.</p>
+      <div class="showcase-stats">
+        <div class="mini-stat"><b data-count="400" data-format="compact$" data-duration="1400">0</b><span>Insurance Coverage</span></div>
+        <div class="mini-stat"><b data-count="180" data-duration="1300" data-format="num">0</b><span>Countries Supported</span></div>
+        <div class="mini-stat"><b data-count="28" data-format="num" data-duration="1200">0</b><span>Local Payment Rails</span></div>
+        <div class="mini-stat"><b data-count="24" data-format="num" data-duration="1100">0</b><span>Hours Concierge / Day</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="showcase-ticker" id="showcase-ticker" style="height:42px"></div>
+      <div class="showcase-foot">
+        <span class="uptime"><span class="status-dot"></span> Registration desk online</span>
+        <span>Avg. KYC review: 6 minutes</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- register wizard card -->
+  <main class="auth-panel-side">
+    <div class="panel auth-card register-card glow-edge">
+      <div class="head-row">
+        <div id="brand-slot-mobile"></div>
+        <span class="secure-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l8 3.5v5.6c0 5-3.4 8.6-8 10.4-4.6-1.8-8-5.4-8-10.4V5.5L12 2z"/></svg> Encrypted</span>
+      </div>
+
+      <h2>Create your account</h2>
+      <div class="sub">Sudah punya akun? <a href="../login/">Login di sini</a>.</div>
+
+      <!-- progress rail -->
+      <div class="rw-progress" aria-hidden="true">
+        <div class="rw-pnode active"><span class="rw-pdot">1</span><span class="rw-plabel">Personal Info</span></div>
+        <div class="rw-plink"><i></i></div>
+        <div class="rw-pnode"><span class="rw-pdot">2</span><span class="rw-plabel">Security</span></div>
+        <div class="rw-plink"><i></i></div>
+        <div class="rw-pnode"><span class="rw-pdot">3</span><span class="rw-plabel">Agreement</span></div>
+        <div class="rw-plink"><i></i></div>
+        <div class="rw-pnode"><span class="rw-pdot">4</span><span class="rw-plabel">Verification</span></div>
+      </div>
+
+      <form id="rw-form" novalidate>
+        <div class="rw-form-zone">
+
+          <!-- ============ STEP 1 · Personal Information ============ -->
+          <section class="rw-step on" data-step="1">
+            <div class="rw-step-head">
+              <h3>Personal Information</h3>
+              <p>Langkah 1 dari 4 — data identitas dasar Anda.</p>
+            </div>
+
+            <div class="field">
+              <label for="r-fullname">Full Name</label>
+              <div class="control"><input id="r-fullname" type="text" placeholder="Nama sesuai identitas resmi" autocomplete="name"></div>
+              <div class="field-err"></div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="r-username">Username</label>
+                <div class="control"><input id="r-username" type="text" placeholder="min. 5 karakter" autocomplete="username" spellcheck="false"></div>
+                <div class="field-err"></div>
+              </div>
+              <div class="field">
+                <label for="r-email">Email Address</label>
+                <div class="control"><input id="r-email" type="email" placeholder="nama@email.com" autocomplete="email"></div>
+                <div class="field-err"></div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="r-phone">Phone Number</label>
+                <div class="control"><input id="r-phone" type="tel" placeholder="+62 812 •••• ••••" autocomplete="tel"></div>
+                <div class="field-err"></div>
+              </div>
+              <div class="field">
+                <label for="r-country">Country</label>
+                <div class="control"><select id="r-country"></select></div>
+                <div class="field-err"></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="r-ref">Referral Code <span style="color:var(--text-3);text-transform:none;font-weight:500">(optional)</span></label>
+              <div class="control"><input id="r-ref" type="text" placeholder="Mis. RUWENA-ELITE" spellcheck="false"></div>
+            </div>
+
+            <div class="rw-nav">
+              <button type="button" class="btn btn-primary btn-lg ripple" data-rw-next>
+                Next
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============ STEP 2 · Security ============ -->
+          <section class="rw-step" data-step="2">
+            <div class="rw-step-head">
+              <h3>Security</h3>
+              <p>Langkah 2 dari 4 — amankan akses akun Anda.</p>
+            </div>
+
+            <div class="field">
+              <label for="r-password">Password</label>
+              <div class="control">
+                <input id="r-password" type="password" placeholder="Min. 8 karakter" autocomplete="new-password">
+                <button type="button" class="trail-btn" data-toggle-pw aria-label="Show password"></button>
+              </div>
+              <div class="pw-meter" id="pw-meter"><i></i><i></i><i></i><i></i></div>
+              <div class="pw-hint" id="pw-hint">Gunakan huruf besar, angka & simbol untuk keamanan maksimal</div>
+              <div class="field-err"></div>
+            </div>
+
+            <div class="field">
+              <label for="r-confirm">Confirm Password</label>
+              <div class="control">
+                <input id="r-confirm" type="password" placeholder="Ulangi password" autocomplete="new-password">
+                <button type="button" class="trail-btn" data-toggle-pw aria-label="Show password"></button>
+              </div>
+              <div class="field-err"></div>
+            </div>
+
+            <div class="rw-nav">
+              <button type="button" class="btn btn-ghost ripple" data-rw-back>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                Back
+              </button>
+              <button type="button" class="btn btn-primary btn-lg ripple" data-rw-next>
+                Next
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============ STEP 3 · Agreement ============ -->
+          <section class="rw-step" data-step="3">
+            <div class="rw-step-head">
+              <h3>Agreement</h3>
+              <p>Langkah 3 dari 4 — persetujuan kepatuhan wajib.</p>
+            </div>
+
+            <label class="check rw-agree">
+              <input type="checkbox" id="r-agree-tos">
+              <span class="box"></span>
+              <span class="rw-agree-tx">
+                <b><a href="#">Terms of Service</a></b>
+                <span>Ketentuan penggunaan platform, perdagangan aset digital, dan penyelesaian sengketa.</span>
+              </span>
+              <svg class="doc-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 21V4.5A1.5 1.5 0 016.5 3H7z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            </label>
+
+            <label class="check rw-agree">
+              <input type="checkbox" id="r-agree-privacy">
+              <span class="box"></span>
+              <span class="rw-agree-tx">
+                <b><a href="#">Privacy Policy</a></b>
+                <span>Perlindungan dan pemrosesan data pribadi sesuai standar GDPR &amp; UU PDP.</span>
+              </span>
+              <svg class="doc-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.6c0 5-3.4 8.6-8 10.4-4.6-1.8-8-5.4-8-10.4V5.5L12 2z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+            </label>
+
+            <label class="check rw-agree">
+              <input type="checkbox" id="r-agree-aml">
+              <span class="box"></span>
+              <span class="rw-agree-tx">
+                <b><a href="#">AML Policy</a></b>
+                <span>Pernyataan kepatuhan anti pencucian uang (AML/CFT) &amp; sumber dana yang sah.</span>
+              </span>
+              <svg class="doc-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </label>
+
+            <div class="rw-nav">
+              <button type="button" class="btn btn-ghost ripple" data-rw-back>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                Back
+              </button>
+              <button type="button" class="btn btn-primary btn-lg ripple" data-rw-next>
+                Next
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============ STEP 4 · Security Verification ============ -->
+          <section class="rw-step" data-step="4">
+            <div class="rw-step-head">
+              <h3>Security Verification</h3>
+              <p>Langkah 4 dari 4 — verifikasi bahwa Anda manusia.</p>
+            </div>
+
+            <div class="rw-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v5.6c0 5-3.4 8.6-8 10.4-4.6-1.8-8-5.4-8-10.4V5.5L12 2z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+              <span>Ketik ulang kode yang terlihat pada gambar. Kode tidak case-sensitive dan diperbarui setiap kali verifikasi gagal.</span>
+            </div>
+
+            <div class="field">
+              <label for="r-captcha">Verification Code</label>
+              <div class="captcha-row">
+                <div class="captcha-frame">
+                  <canvas id="rw-captcha" width="336" height="104"></canvas>
+                  <button type="button" class="captcha-refresh" id="rw-cap-icon" aria-label="Refresh CAPTCHA"></button>
+                </div>
+                <div class="control"><input id="r-captcha" type="text" placeholder="Masukkan kode" autocomplete="off" spellcheck="false" style="text-transform:uppercase" maxlength="8"></div>
+              </div>
+              <div class="field-err"></div>
+            </div>
+
+            <div class="rw-cap-actions">
+              <button type="button" class="btn btn-ghost ripple" id="rw-cap-refresh">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.94-6.18"/><path d="M20 3v5h-5"/></svg>
+                Refresh CAPTCHA
+              </button>
+              <span class="rw-cap-hint">Tidak bisa membaca kode? Tekan tombol refresh untuk kode baru.</span>
+            </div>
+
+            <div class="rw-nav">
+              <button type="button" class="btn btn-ghost ripple" data-rw-back>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                Back
+              </button>
+              <button type="submit" class="btn btn-primary btn-lg ripple" id="rw-create">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Create Account
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </form>
+
+      <div class="auth-foot">
+        <div class="row"><a href="../login/">Sudah terdaftar? Login</a><a href="#">AML Policy</a></div>
+        <div>© 2017–2026 AUREX Global Ltd. · Registrasi dilindungi end-to-end encryption</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Hanya util UI — modul auth/session/services TIDAK dimuat di halaman ini -->
+<script src="../utils/format.js"></script>
+<script src="../utils/dom.js"></script>
+<script src="../utils/captcha.js"></script>
+<script src="../assets/icons.js"></script>
+<script src="../components/notification/toast.js"></script>
+<script src="../components/market/market-data.js"></script>
+<script src="../components/auth/auth-common.js"></script>
+<script src="../components/auth/register-wizard.js"></script>
+</body>
+</html>
